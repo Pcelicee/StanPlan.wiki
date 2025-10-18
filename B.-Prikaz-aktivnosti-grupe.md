@@ -3,17 +3,16 @@ TO DO
 #Dnevnik sastajanja
 _**Kontinuirano osvježavanje**_
 
-U ovom dijelu potrebno je redovito osvježavati dnevnik sastajanja/tjedni izvještaj aktivnosti prema predlošku.
-Cilj predstaviti kratki opis ključnih sastanaka, **donesenih odluka **i zaduženja s tjednih sastanaka.
 1. sastanak (online)
 * Datum: 17. listopada 2025.
 * Prisustvovali: D.Topić, B.Pleše, L.Sever, D.Agejev, V.Gašparac, A.Novalić, D.Vukelić
 * Teme sastanka:
-> * opis prve teme npr.
+> * opis prve teme
 >> * LOŠE praćenje i kašnjenje tjednih aktivnosti na projektu
 >> * BOLJE dogovoren sastanak uživo za tri dana radi boljeg planiranja projekta
 > * opis druge teme
 > * potrebno dodati asistenta i demosa na projekt te postaviti i urediti wiki
+
 
 2. sastanak
 * Datum: 20. listopada 2025.
