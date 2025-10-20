@@ -16,10 +16,12 @@ _**Kontinuirano osvježavanje**_
 
 2. sastanak
 * Datum: 20. listopada 2025.
-* Prisustvovali: I.Prezime, I.Prezime
+* Prisustvovali: D.Topić, B.Pleše, L.Sever, D.Agejev, V.Gašparac, A.Novalić, D.Vukelić
 * Teme sastanka:
 > * opis prve teme
+>> * raspodjela posla
 > * opis druge teme
+>> * tehnologija i razvoj aplikacije
 
 # Plan rada
 > Tablični/Gantt/Kanban prikaz 
