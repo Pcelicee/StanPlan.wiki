@@ -36,32 +36,34 @@ _**Kontinuirano osvježavanje**_
 Napomena: Doprinose u aktivnostima treba navesti u satima po članovima grupe po
 aktivnosti. Potrebno je navesti koliko je sati koja osoba uložila u pojedinu komponentu, možete oblikovati tablicu ili ispisati za svaku osobu.
 
-* Upravljanje projektom
-* Opis projektnog zadatka
-* Funkcionalni zahtjevi
-* Opis pojedinih obrazaca
-* Dijagram obrazaca
-* Sekvencijski dijagrami
-* Opis ostalih zahtjeva
-* Arhitektura i dizajn sustava
-* Baza podataka
-* Dijagram razreda
-* Dijagram stanja
-* Dijagram aktivnosti
-* Dijagram komponenti
-* Korištene tehnologije i alati
-* Ispitivanje programskog rješenja
-* Dijagram razmještaja
-* Upute za puštanje u pogon
-* Dnevnik sastajanja
-* Zaključak i budući rad
-* Popis literature
-* Dodatne stavke kako ste podijelili
-* izradu aplikacije
-* npr. izrada početne stranice
-* izrada baze podataka
-* spajanje s bazom podataka
-* izrada prezentacije
+| Zadaci                               |Luka Sever |Dominik Topić | Bruno Pleše | Diana Agejev |Vito Gašparac | Amalija Novalić | Dora Vukelić |
+|------------------------------------  |:---:|:----:|:----:|:-----:|:-----:|:---:|:--------:|
+| Upravljanje projektom                |     |      |      |       |       |     |          |
+| Opis projektnog zadatka              |     |      |      |       |       |     |          |
+| Funkcionalni zahtjevi                |     |      |      |       |       |     |          |
+| Opis pojedinih obrazaca              |     |      |      |       |       |     |          |
+| Dijagram obrazaca                    |     |      |      |       |       |     |          |
+| Sekvencijski dijagrami               |     |      |      |       |       |     |          |
+| Opis ostalih zahtjeva                |     |      |      |       |       |     |          |
+| Arhitektura i dizajn sustava         |     |      |      |       |       |     |          |
+| Baza podataka                        |     |      |      |       |       |     |          |
+| Dijagram razreda                     |     |      |      |       |       |     |          |
+| Dijagram stanja                      |     |      |      |       |       |     |          |
+| Dijagram aktivnosti                  |     |      |      |       |       |     |          |
+| Dijagram komponenti                  |     |      |      |       |       |     |          |
+| Korištene tehnologije i alati        |     |      |      |       |       |     |          |
+| Ispitivanje programskog rješenja     |     |      |      |       |       |     |          |
+| Dijagram razmještaja                 |     |      |      |       |       |     |          |
+| Upute za puštanje u pogon            |     |      |      |       |       |     |          |
+| Sastanci                             |     |      |      |       |       |     |          |
+| Zaključak i budući rad               |     |      |      |       |       |     |          |
+| Popis literature                     |     |      |      |       |       |     |          |
+| Izrada početne stranice              |     |      |      |       |       |     |          |
+| Izrada baze podataka                 |     |      |      |       |       |     |          |
+| Spajanje s bazom podataka            |     |      |      |       |       |     |          |
+| Izrada prezentacije                  |     |      |      |       |       |     |          |
+
+
 
 
 # Dijagram pregleda promjena 
