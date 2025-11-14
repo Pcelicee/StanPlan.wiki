@@ -38,27 +38,27 @@ aktivnosti. Potrebno je navesti koliko je sati koja osoba uložila u pojedinu ko
 
 | Zadaci                               |Luka Sever |Dominik Topić | Bruno Pleše | Diana Agejev |Vito Gašparac | Amalija Novalić | Dora Vukelić |
 |------------------------------------  |:---:|:----:|:----:|:-----:|:-----:|:-----:|:--------:|
-| Upravljanje projektom                |     |      |      |       |       |       |          |
+| Upravljanje projektom                |  20   |      |      |       |       |       |          |
 | Opis projektnog zadatka              |     |      |      |       |       |       |          |
-| Funkcionalni zahtjevi                |     |      |      |       |       |       |          |
+| Funkcionalni zahtjevi                |   4  |      |      |       |       |       |          |
 | Opis pojedinih obrazaca              |     |      |      |       |       |       |   4      |
 | Dijagram obrazaca                    |     |      |      |       |       |       |   2      |
 | Sekvencijski dijagrami               |     |      |      |       |       |       |   3      |
 | Opis ostalih zahtjeva                |     |      |      |       |       |       |   2      |
-| Arhitektura i dizajn sustava         |     |      |      |       |       |       |          |
+| Arhitektura i dizajn sustava         |   4  |      |      |       |       |       |          |
 | Baza podataka                        |     |      |      |       |       |       |          |
 | Dijagram razreda                     |     |      |      |       |       |       |          |
 | Dijagram stanja                      |     |      |      |       |       |       |          |
 | Dijagram aktivnosti                  |     |      |      |       |       |       |          |
 | Dijagram komponenti                  |     |      |      |       |       |       |          |
 | Korištene tehnologije i alati        |     |      |      |       |       |       |          |
-| Ispitivanje programskog rješenja     |     |      |      |       |       |       |          |
+| Ispitivanje programskog rješenja     |   1  |      |      |       |       |       |          |
 | Dijagram razmještaja                 |     |      |      |       |       |       |          |
 | Upute za puštanje u pogon            |     |      |      |       |       |       |          |
 | Sastanci                             |  2  |   2  |   2  |    2  |   2   |  2    |    2     |
 | Zaključak i budući rad               |     |      |      |       |       |       |          |
 | Popis literature                     |     |      |      |       |       |       |          |
-| Izrada početne stranice              |     |      |      |       |       |       |          |
+| Izrada početne stranice              |  2   |      |      |       |       |       |          |
 | Izrada baze podataka                 |     |      |      |       |       |       |          |
 | Spajanje s bazom podataka            |     |      |      |       |       |       |          |
 | Izrada prezentacije                  |     |      |      |       |       |       |          |
