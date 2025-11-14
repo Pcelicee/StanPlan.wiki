@@ -58,13 +58,13 @@ aktivnosti. Potrebno je navesti koliko je sati koja osoba uložila u pojedinu ko
 | Sastanci                             |  2  |   2  |   2  |    2  |   2   |  2    |    2     |
 | Zaključak i budući rad               |     |      |      |       |       |       |          |
 | Popis literature                     |     |      |      |       |       |       |          |
-| Izrada početne stranice              |  2   |      |      |       |       |       |          |
+| Izrada početne stranice              |  2   |      |      |       |       |   3   |          |
 | Izrada baze podataka                 |     |      |      |       |       |       |          |
 | Spajanje s bazom podataka            |     |      |      |       |       |       |          |
 | Izrada prezentacije                  |     |      |      |       |       |       |          |
 | Dizaj korisničkog sučelja            |     |      |      |       |       |       |   7      |
-| Izrada korisničkog sučelja           |     |      |      |       |       |       |          |
-| Izrada programske potpore            |     |      |      |       |       |       |          |
+| Izrada korisničkog sučelja           |     |      |      |       |       |   5   |          |
+| Izrada programske potpore            |     |      |      |       |       |  10   |          |
 
 
 
