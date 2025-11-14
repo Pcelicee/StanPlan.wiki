@@ -39,7 +39,7 @@ aktivnosti. Potrebno je navesti koliko je sati koja osoba uložila u pojedinu ko
 | Zadaci                               |Luka Sever |Dominik Topić | Bruno Pleše | Diana Agejev |Vito Gašparac | Amalija Novalić | Dora Vukelić |
 |------------------------------------  |:---:|:----:|:----:|:-----:|:-----:|:-----:|:--------:|
 | Upravljanje projektom                |  20   |      |      |    8   |       |       |          |
-| Opis projektnog zadatka              |     |      |   1   |    1   |       |       |          |
+| Opis projektnog zadatka              |     |      |   2   |    1   |       |       |          |
 | Funkcionalni zahtjevi                |   4  |      |      |      |       |       |          |
 | Opis pojedinih obrazaca              |     |      |      |    4  |       |       |   4      |
 | Dijagram obrazaca                    |     |      |      |    2  |       |       |   2      |
@@ -64,7 +64,7 @@ aktivnosti. Potrebno je navesti koliko je sati koja osoba uložila u pojedinu ko
 | Izrada prezentacije                  |     |      |      |       |       |       |          |
 | Dizaj korisničkog sučelja            |     |      |      |       |       |       |   7      |
 | Izrada korisničkog sučelja           |     |      |      |       |       |   5   |          |
-| Izrada programske potpore            |     |      |   20   |       |   16    |  10   |          |
+| Izrada programske potpore            |     |      |   19   |       |   16    |  10   |          |
 
 
 
