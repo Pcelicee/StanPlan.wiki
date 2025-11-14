@@ -54,7 +54,7 @@ aktivnosti. Potrebno je navesti koliko je sati koja osoba uložila u pojedinu ko
 | Korištene tehnologije i alati        |     |      |      |   1   |       |       |          |
 | Ispitivanje programskog rješenja     |   1  |      |      |       |       |       |          |
 | Dijagram razmještaja                 |     |      |      |       |       |       |          |
-| Upute za puštanje u pogon            |     |   4   |      |       |       |       |          |
+| Upute za puštanje u pogon            |     |   10   |      |       |       |       |          |
 | Sastanci                             |  2  |   2  |   2  |    2  |   2   |  2    |    2     |
 | Zaključak i budući rad               |     |      |      |       |       |       |          |
 | Popis literature                     |     |      |      |       |       |       |          |
