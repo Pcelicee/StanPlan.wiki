@@ -64,7 +64,7 @@ aktivnosti. Potrebno je navesti koliko je sati koja osoba uložila u pojedinu ko
 | Izrada prezentacije                  |     |      |      |       |       |       |          |
 | Dizaj korisničkog sučelja            |     |      |      |       |       |       |   7      |
 | Izrada korisničkog sučelja           |     |      |      |       |       |   5   |          |
-| Izrada programske potpore            |     |      |      |       |       |  10   |          |
+| Izrada programske potpore            |     |      |      |       |   16    |  10   |          |
 
 
 
