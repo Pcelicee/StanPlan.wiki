@@ -38,20 +38,20 @@ aktivnosti. Potrebno je navesti koliko je sati koja osoba uložila u pojedinu ko
 
 | Zadaci                               |Luka Sever |Dominik Topić | Bruno Pleše | Diana Agejev |Vito Gašparac | Amalija Novalić | Dora Vukelić |
 |------------------------------------  |:---:|:----:|:----:|:-----:|:-----:|:-----:|:--------:|
-| Upravljanje projektom                |  20   |      |      |       |       |       |          |
-| Opis projektnog zadatka              |     |      |      |       |       |       |          |
-| Funkcionalni zahtjevi                |   4  |      |      |       |       |       |          |
-| Opis pojedinih obrazaca              |     |      |      |       |       |       |   4      |
-| Dijagram obrazaca                    |     |      |      |       |       |       |   2      |
-| Sekvencijski dijagrami               |     |      |      |       |       |       |   3      |
+| Upravljanje projektom                |  20   |      |      |    8   |       |       |          |
+| Opis projektnog zadatka              |     |      |      |    1   |       |       |          |
+| Funkcionalni zahtjevi                |   4  |      |      |      |       |       |          |
+| Opis pojedinih obrazaca              |     |      |      |    4  |       |       |   4      |
+| Dijagram obrazaca                    |     |      |      |    2  |       |       |   2      |
+| Sekvencijski dijagrami               |     |      |      |   4   |       |       |   3      |
 | Opis ostalih zahtjeva                |     |      |      |       |       |       |   2      |
-| Arhitektura i dizajn sustava         |   4  |      |      |       |       |       |          |
+| Arhitektura i dizajn sustava         |   4  |      |      |   6   |       |       |          |
 | Baza podataka                        |     |      |      |       |       |       |          |
-| Dijagram razreda                     |     |      |      |       |       |       |          |
+| Dijagram razreda                     |     |      |      |    1   |       |       |          |
 | Dijagram stanja                      |     |      |      |       |       |       |          |
 | Dijagram aktivnosti                  |     |      |      |       |       |       |          |
 | Dijagram komponenti                  |     |      |      |       |       |       |          |
-| Korištene tehnologije i alati        |     |      |      |       |       |       |          |
+| Korištene tehnologije i alati        |     |      |      |   1   |       |       |          |
 | Ispitivanje programskog rješenja     |   1  |      |      |       |       |       |          |
 | Dijagram razmještaja                 |     |      |      |       |       |       |          |
 | Upute za puštanje u pogon            |     |      |      |       |       |       |          |
