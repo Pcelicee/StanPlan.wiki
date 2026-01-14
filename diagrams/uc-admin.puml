@@ -5,6 +5,7 @@ skinparam packageStyle rectangle
 actor Administrator as admin
 actor "Baza podataka" as bd
 actor "Email servis" as email
+actor "StanBlog Server" as stanblog
 
 rectangle "Sustav" {
   usecase UC1 as "UC1 - Kreiranje\nkorisničkog računa"
@@ -12,6 +13,7 @@ rectangle "Sustav" {
   usecase UC4 as "UC4 - Upravljanje\nulogama korisnika"
   usecase UC5 as "UC5 - Reset\nlozinke"
   usecase UC22 as "UC22 - Integracija\nStanBlog servera"
+  usecase UC24 as "UC24 - Kreiranje\nsastanka putem API-ja"
 }
 
 admin --> UC1
@@ -29,10 +31,8 @@ UC4 ..> bd
 UC5 ..> bd
 UC5 ..> email
 UC22 ..> bd
-
-note right of bd
-  Sudjeluje u svim
-  obrascima uporabe
-end note
+UC22 ..> stanblog
+stanblog ..> UC24
+UC24 ..> bd
 
 @enduml

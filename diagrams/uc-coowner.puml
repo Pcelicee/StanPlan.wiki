@@ -4,6 +4,7 @@ skinparam packageStyle rectangle
 
 actor Suvlasnik as co
 actor "Baza podataka" as bd
+actor "OAuth2 Provider\n(Google/GitHub)" as oauth
 
 rectangle "Sustav" {
   usecase UC2 as "UC2 - Promjena\ninicijalne lozinke"
@@ -38,11 +39,7 @@ UC16 ..> bd
 UC17 ..> bd
 UC19 ..> bd
 UC20 ..> bd
+UC20 ..> oauth
 UC21 ..> bd
-
-note right of bd
-  Sudjeluje u svim
-  obrascima uporabe
-end note
 
 @enduml

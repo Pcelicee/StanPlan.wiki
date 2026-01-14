@@ -6,6 +6,7 @@ actor "Predstavnik\nsuvlasnika" as rep
 actor Suvlasnik as co
 actor "Baza podataka" as bd
 actor "Email servis" as email
+actor "StanBlog" as stanblog
 
 rectangle "Sustav" {
   usecase UC6 as "UC6 - Pregled\npopisa suvlasnika"
@@ -22,7 +23,6 @@ rep --> UC6
 rep --> UC10
 rep --> UC11
 rep --> UC12
-rep --> UC13
 rep --> UC15
 rep --> UC18
 rep --> UC23
@@ -33,22 +33,14 @@ UC6 ..> bd
 UC10 ..> bd
 UC11 ..> bd
 UC12 ..> bd
-UC12 ..> email
+UC12 <.. UC13 : <<include>>
 UC13 ..> bd
 UC13 ..> email
 UC15 ..> bd
+UC15 <.. UC13 : <<include>>
 UC15 ..> email
 UC18 ..> bd
 UC23 ..> bd
-
-note right of bd
-  Sudjeluje u svim
-  obrascima uporabe
-end note
-
-note right of email
-  Koristi se za
-  slanje obavijesti
-end note
+UC23 ..> stanblog
 
 @enduml
