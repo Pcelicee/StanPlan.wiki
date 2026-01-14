@@ -20,7 +20,31 @@ erDiagram
         INT PostalCode
         VARCHAR CityName
     }
+    MEETING {
+        INT MeetingId PK
+        INT BuildingId FK
+        VARCHAR Title
+        TEXT Description
+        TIMESTAMP ScheduledDate
+        VARCHAR Location
+        VARCHAR Status
+        TIMESTAMP CreatedAt
+        TIMESTAMP UpdatedAt
+    }
+    ITEM {
+        INT ItemId PK
+        INT MeetingId FK
+        VARCHAR Title
+        TEXT Description
+        VARCHAR Status
+        BOOLEAN HasLegalEffect
+        VARCHAR StanBlogLink
+        TIMESTAMP CreatedAt
+    }
 
     BUILDING ||--|{ USERS : "pripadaju"
     CITY ||--|{ BUILDING : "nalazi se u"
     USERS |o--|| BUILDING : "je predstavnik za"
+    BUILDING ||--|{ MEETING : "sadrži"
+    MEETING ||--|{ ITEM : "ima točke"
+

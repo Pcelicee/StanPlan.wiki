@@ -4,39 +4,126 @@ classDiagram
     class AdminController {
         <<Controller>>
         -CoOwnerRepository coOwnerRepository
-        +ResponseEntity createUser(coOwner)
+        -MeetingRepository meetingRepository
+        +ResponseEntity createUser(CoOwner)
+        +ResponseEntity configureStan BlogServer(String)
+    }
+
+    class CoOwnerController {
+        <<Controller>>
+        -CoOwnerRepository coOwnerRepository
+        -MeetingRepository meetingRepository
+        +ResponseEntity getMeetings(Long buildingId)
+        +ResponseEntity createMeeting(Meeting)
+        +ResponseEntity publishMeeting(Long meetingId)
+    }
+
+    class UserController {
+        <<Controller>>
+        +ResponseEntity login(String, String)
+        +ResponseEntity getUserProfile(Long userId)
+        +ResponseEntity logout()
     }
 
     class CoOwnerRepository {
         <<Repository>>
-        +JpaRepository<coOwner, Long>
-        +Optional<coOwner> findByEmail(String)
+        +JpaRepository<CoOwner, Long>
+        +Optional<CoOwner> findByEmail(String)
     }
 
-    class coOwner {
+    class MeetingRepository {
+        <<Repository>>
+        +JpaRepository<Meeting, Long>
+        +List<Meeting> findByBuildingId(Long)
+    }
+
+    class ItemRepository {
+        <<Repository>>
+        +JpaRepository<Item, Long>
+        +List<Item> findByMeetingId(Long)
+    }
+
+    class CoOwner {
         <<Entity>>
         +Long id
         +String firstName
         +String lastName
         +String email
-        +Role role
+        +String passwordHash
+        +RoleType role
+        +Long buildingId
     }
 
     class Building {
         <<Entity>>
         +Long id
+        +String address
+        +Long cityId
+        +Long representativeId
+    }
+
+    class Meeting {
+        <<Entity>>
+        +Long id
+        +Long buildingId
+        +String title
+        +String description
+        +LocalDateTime scheduledDate
+        +String location
+        +MeetingStatus status
+    }
+
+    class Item {
+        <<Entity>>
+        +Long id
+        +Long meetingId
+        +String title
+        +String description
+        +ItemStatus status
+        +Boolean hasLegalEffect
+        +String stanBlogLink
+    }
+
+    class City {
+        <<Entity>>
+        +Long id
+        +Integer postalCode
         +String name
     }
     
-    class Role {
+    class RoleType {
         <<enumeration>>
         ADMIN
         PREDSTAVNIK
-        CO_OWNER
+        SUVLASNIK
+    }
+
+    class MeetingStatus {
+        <<enumeration>>
+        PLANIRAN
+        OBJAVLJEN
+        OBAVLJEN
+        ARHIVIRAN
+    }
+
+    class ItemStatus {
+        <<enumeration>>
+        PREDLOŽENA
+        ODOBRENA
+        ODBIJENA
     }
     
     AdminController ..> CoOwnerRepository : "koristi"
-    CoOwnerRepository ..> coOwner : "upravlja"
-    coOwner -- Role : "ima"
-    Building "1" -- "1" coOwner : "ima predstavnika"
-    Building "1" -- "0..*" coOwner : "ima suvlasnike"
+    AdminController ..> MeetingRepository : "koristi"
+    CoOwnerController ..> CoOwnerRepository : "koristi"
+    CoOwnerController ..> MeetingRepository : "koristi"
+    CoOwnerRepository ..> CoOwner : "upravlja"
+    MeetingRepository ..> Meeting : "upravlja"
+    ItemRepository ..> Item : "upravlja"
+    CoOwner -- RoleType : "ima"
+    Building "1" -- "1" CoOwner : "ima predstavnika"
+    Building "1" -- "0..*" CoOwner : "ima suvlasnike"
+    Building "1" -- "0..*" Meeting : "sadrži"
+    Meeting "1" -- "0..*" Item : "ima točke"
+    Building -- City : "nalazi se u"
+

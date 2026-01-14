@@ -1,20 +1,32 @@
 graph TD
     subgraph "Klijent (Web preglednik)"
-        A[Frontend Aplikacija - SPA]
+        A[Frontend Aplikacija - SPA<br/>React/Vite]
     end
 
     subgraph "Poslužitelj (StanPlan Backend)"
         B{REST API}
         subgraph "Aplikacijski Slojevi"
-            B --> C[Controller Sloj]
-            C --> D[Repository Sloj - JPA]
+            B --> C[Controller Sloj<br/>UserController<br/>AdminController<br/>CoOwnerController]
+            C --> D[Service Sloj<br/>MeetingService<br/>NotificationService<br/>UserService]
+            D --> E[Repository Sloj<br/>CoOwnerRepository<br/>MeetingRepository<br/>ItemRepository]
         end
-        D --> E[(Relacijska Baza Podataka)]
+        E --> F[(Relacijska Baza Podataka<br/>H2/PostgreSQL<br/>USERS, BUILDING, MEETING, ITEM)]
     end
     
     subgraph "Vanjski Sustavi"
-        I[OAuth 2.0 Provider]
+        G["OAuth 2.0 Provider<br/>Google / GitHub"]
+        H["Email Service<br/>SMTP"]
+        I["StanBlog API<br/>REST Integration"]
     end
 
     A -- "HTTP/S" --> B
-    B -.-> I
+    B -.-> G
+    D -.-> H
+    E -.-> I
+    
+    style A fill:#e1f5ff
+    style F fill:#fff3e0
+    style G fill:#f3e5f5
+    style H fill:#f3e5f5
+    style I fill:#f3e5f5
+
