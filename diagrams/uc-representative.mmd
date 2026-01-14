@@ -1,0 +1,50 @@
+graph LR
+    REP["👔 Predstavnik<br/>suvlasnika"]
+    CO["👤 Suvlasnik<br/>(nasleđuje)"]
+    
+    subgraph meetings[" "]
+        UC10("Kreiranje<br/>sastanka")
+        UC11("Brisanje<br/>sastanka")
+        UC12("Objavljivanje")
+        UC15("Arhiviranje")
+    end
+    
+    subgraph agenda[" "]
+        UC18("Dodaj<br/>točku")
+        UC23("Poveži<br/>diskusiju")
+    end
+    
+    subgraph comms[" "]
+        UC13("Slanje<br/>poziva")
+        UC6("Popis<br/>suvlasnika")
+    end
+    
+    subgraph inherited[" "]
+        UC14("Pregled<br/>sastanaka")
+        UC16("Arhiva")
+        UC17("Glasanja")
+        UC19("Točke reda")
+        UC2("Promjena<br/>lozinke")
+        UC20("OAuth")
+        UC8("Profil")
+        UC9("Obavijesti")
+        UC7("Odjava")
+    end
+    
+    DB[("BD")]
+    
+    REP --> meetings
+    REP --> agenda
+    REP --> comms
+    REP --> inherited
+    CO -.-> inherited
+    
+    meetings -.-> DB
+    agenda -.-> DB
+    comms -.-> DB
+    inherited -.-> DB
+    
+    style meetings fill:#ffebee,stroke:#c62828
+    style agenda fill:#f3e5f5,stroke:#6a1b9a
+    style comms fill:#e1f5fe,stroke:#01579b
+    style inherited fill:#f1f8e9,stroke:#33691e

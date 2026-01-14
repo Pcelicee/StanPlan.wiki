@@ -1,0 +1,26 @@
+erDiagram
+    USERS {
+        INT UserId PK
+        VARCHAR Username
+        VARCHAR PasswordHash
+        VARCHAR FirstName
+        VARCHAR LastName
+        VARCHAR Email
+        VARCHAR RoleType
+        INT BuildingId FK
+    }
+    BUILDING {
+        INT BuildingId PK
+        INT CityId FK
+        VARCHAR Address
+        INT RepId FK
+    }
+    CITY {
+        INT CityId PK
+        INT PostalCode
+        VARCHAR CityName
+    }
+
+    BUILDING ||--|{ USERS : "pripadaju"
+    CITY ||--|{ BUILDING : "nalazi se u"
+    USERS |o--|| BUILDING : "je predstavnik za"

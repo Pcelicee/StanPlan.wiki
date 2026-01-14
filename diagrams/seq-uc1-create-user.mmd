@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant Admin as Administrator
+    participant App as Aplikacija
+    participant DB as Baza podataka
+    participant Email as E-mail servis
+
+    Admin->>App: Odabir opcije "Dodaj korisnika"
+    App->>DB: Provjera postoji li e-mail adresa
+    alt E-mail već postoji
+        DB-->>App: E-mail postoji
+        App-->>Admin: Greška: E-mail adresa je zauzeta
+    else E-mail NE postoji
+        DB-->>App: E-mail ne postoji
+        App->>App: Generira inicijalnu lozinku
+        App->>DB: Spremanje podataka o korisniku i lozinci
+        DB-->>App: Korisnik je uspješno kreiran
+        App->>Email: Slanje e-maila s inicijalnim podacima
+        Email-->>App: E-mail poslan
+        App-->>Admin: Korisnik je uspješno kreiran
+    end

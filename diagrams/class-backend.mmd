@@ -1,0 +1,42 @@
+classDiagram
+    direction LR
+
+    class AdminController {
+        <<Controller>>
+        -CoOwnerRepository coOwnerRepository
+        +ResponseEntity createUser(coOwner)
+    }
+
+    class CoOwnerRepository {
+        <<Repository>>
+        +JpaRepository<coOwner, Long>
+        +Optional<coOwner> findByEmail(String)
+    }
+
+    class coOwner {
+        <<Entity>>
+        +Long id
+        +String firstName
+        +String lastName
+        +String email
+        +Role role
+    }
+
+    class Building {
+        <<Entity>>
+        +Long id
+        +String name
+    }
+    
+    class Role {
+        <<enumeration>>
+        ADMIN
+        PREDSTAVNIK
+        CO_OWNER
+    }
+    
+    AdminController ..> CoOwnerRepository : "koristi"
+    CoOwnerRepository ..> coOwner : "upravlja"
+    coOwner -- Role : "ima"
+    Building "1" -- "1" coOwner : "ima predstavnika"
+    Building "1" -- "0..*" coOwner : "ima suvlasnike"

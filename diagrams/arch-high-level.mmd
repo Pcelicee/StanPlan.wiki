@@ -1,0 +1,20 @@
+graph TD
+    subgraph "Klijent (Web preglednik)"
+        A[Frontend Aplikacija - SPA]
+    end
+
+    subgraph "Poslužitelj (StanPlan Backend)"
+        B{REST API}
+        subgraph "Aplikacijski Slojevi"
+            B --> C[Controller Sloj]
+            C --> D[Repository Sloj - JPA]
+        end
+        D --> E[(Relacijska Baza Podataka)]
+    end
+    
+    subgraph "Vanjski Sustavi"
+        I[OAuth 2.0 Provider]
+    end
+
+    A -- "HTTP/S" --> B
+    B -.-> I

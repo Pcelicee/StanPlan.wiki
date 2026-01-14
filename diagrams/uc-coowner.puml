@@ -1,0 +1,48 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor Suvlasnik as co
+actor "Baza podataka" as bd
+
+rectangle "Sustav" {
+  usecase UC2 as "UC2 - Promjena\ninicijalne lozinke"
+  usecase UC7 as "UC7 - Odjava iz\nsustava"
+  usecase UC8 as "UC8 - Pregled\nosobnog profila"
+  usecase UC9 as "UC9 - Prikaz\nobavijesti"
+  usecase UC14 as "UC14 - Pregled\nsastanaka"
+  usecase UC16 as "UC16 - Pregled\narhiviranih sastanaka"
+  usecase UC17 as "UC17 - Pregled\nglasanja"
+  usecase UC19 as "UC19 - Pregled\ntočaka dnevnog reda"
+  usecase UC20 as "UC20 - Prijava putem\nvanjskog servisa"
+  usecase UC21 as "UC21 - Potvrda\nsudjelovanja"
+}
+
+co --> UC2
+co --> UC7
+co --> UC8
+co --> UC9
+co --> UC14
+co --> UC16
+co --> UC17
+co --> UC19
+co --> UC20
+co --> UC21
+
+UC2 ..> bd
+UC7 ..> bd
+UC8 ..> bd
+UC9 ..> bd
+UC14 ..> bd
+UC16 ..> bd
+UC17 ..> bd
+UC19 ..> bd
+UC20 ..> bd
+UC21 ..> bd
+
+note right of bd
+  Sudjeluje u svim
+  obrascima uporabe
+end note
+
+@enduml

@@ -1,0 +1,33 @@
+graph LR
+    ADMIN["🔐 Administrator"]
+    
+    subgraph users[" "]
+        UC1("Kreiraj<br/>korisnika")
+        UC3("Uredi<br/>korisnika")
+        UC4("Promijeni<br/>uloge")
+    end
+    
+    subgraph security[" "]
+        UC5("Reset<br/>lozinke")
+    end
+    
+    subgraph integration[" "]
+        UC22("Konfiguracija<br/>StanBlog API")
+    end
+    
+    DB[("BD")]
+    EMAIL["📧 Email"]
+    
+    ADMIN --> users
+    ADMIN --> security
+    ADMIN --> integration
+    
+    users -.-> DB
+    users -.-> EMAIL
+    security -.-> DB
+    security -.-> EMAIL
+    integration -.-> DB
+    
+    style users fill:#ffcdd2,stroke:#b71c1c
+    style security fill:#fff9c4,stroke:#f57f17
+    style integration fill:#c8e6c9,stroke:#1b5e20

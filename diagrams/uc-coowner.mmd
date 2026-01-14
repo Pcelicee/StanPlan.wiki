@@ -1,0 +1,41 @@
+graph LR
+    A["👤 Suvlasnik"]
+    
+    subgraph auth[" "]
+        UC20("Prijava<br/>OAuth")
+        UC2("Promjena<br/>lozinke")
+    end
+    
+    subgraph view[" "]
+        UC14("Pregled<br/>sastanaka")
+        UC16("Arhiva<br/>sastanaka")
+        UC19("Točke<br/>reda")
+    end
+    
+    subgraph participate[" "]
+        UC21("Potvrda<br/>sudjelovanja")
+        UC17("Pregled<br/>glasanja")
+    end
+    
+    subgraph profile[" "]
+        UC8("Profil")
+        UC9("Obavijesti")
+        UC7("Odjava")
+    end
+    
+    DB[("BD")]
+    
+    A --> auth
+    A --> view
+    A --> participate
+    A --> profile
+    
+    auth -.-> DB
+    view -.-> DB
+    participate -.-> DB
+    profile -.-> DB
+    
+    style auth fill:#e3f2fd,stroke:#1976d2
+    style view fill:#f3e5f5,stroke:#7b1fa2
+    style participate fill:#e8f5e9,stroke:#388e3c
+    style profile fill:#fff3e0,stroke:#f57c00

@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant Predstavnik as Predstavnik suvlasnika
+    participant App as Aplikacija
+    participant DB as Baza podataka
+    participant Email as E-mail servis
+
+    Predstavnik->>App: Odabir planiranog sastanka za objavu
+    App->>DB: Provjera postoji li barem jedna točka dnevnog reda
+    alt Ne postoji nijedna točka
+        DB-->>App: Nema točaka
+        App-->>Predstavnik: Greška: Nema točaka dnevnog reda, objava nije moguća
+    else Postoji najmanje jedna točka
+        DB-->>App: Točka postoji
+        App->>DB: Promjena statusa sastanka u "Objavljen"
+        DB-->>App: Sastanak je objavljen
+        App->>Email: Slanje e-mail obavijesti suvlasnicima
+        Email-->>App: E-mailovi poslani
+        App-->>Predstavnik: Sastanak je objavljen
+    end
