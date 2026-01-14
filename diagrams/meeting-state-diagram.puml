@@ -1,0 +1,64 @@
+@startuml meeting-state-diagram
+
+skinparam state {
+    BackgroundColor<<Pending>> LightYellow
+    BackgroundColor<<Public>> LightGreen
+    BackgroundColor<<Adjourned>> LightBlue
+    BackgroundColor<<Archived>> LightGray
+}
+
+[*] --> Pending : Predstavnik kreira sastanak\n(UC10, UC11)
+
+state "Pending\n(Planiran)" as Pending <<Pending>> {
+    Pending : Sastanak je kreiran ali nije
+    Pending : javno objavljen. Samo predstavnik
+    Pending : može vidjeti i uređivati sastanak.
+}
+
+Pending --> Public : Predstavnik objavljuje sastanak\n(UC12 - Objavi sastanak)
+Pending --> [*] : Predstavnik briše sastanak\n(UC18 - Briši sastanak)
+
+state "Public\n(Objavljen)" as Public <<Public>> {
+    Public : Sastanak je javno objavljen.
+    Public : Suvlasnici mogu vidjeti detalje,
+    Public : potvrditi sudjelovanje (UC21) i
+    Public : vidjeti diskusije (UC23).
+}
+
+Public --> Adjourned : Vrijeme sastanka je prošlo\n(automatski ili ručno)
+
+state "Adjourned\n(Odgođen/Održan)" as Adjourned <<Adjourned>> {
+    Adjourned : Sastanak je održan. Predstavnik
+    Adjourned : unosi zaključke po točkama,
+    Adjourned : finalne statuse (Approved/Denied/
+    Adjourned : Unresolved) i sažetak sastanka.
+}
+
+Adjourned --> Archived : Predstavnik arhivira sastanak\n(UC15 - Arhiviraj sastanak)
+
+state "Archived\n(Arhiviran)" as Archived <<Archived>> {
+    Archived : Sastanak je finaliziran i arhiviran.
+    Archived : Podaci su trajno pohranjeni.
+    Archived : Samo čitanje - nema izmjena.
+    Archived : Vidljivo svim suvlasnicima.
+}
+
+Archived --> [*]
+
+note top of Pending
+    **Početno stanje:** Pending
+    
+    Prijelazi definirani na temelju
+    akcija korisnika (UC10-UC21) i
+    poslovnih pravila (MeetingStatus enum)
+end note
+
+note bottom of Archived
+    **Završno stanje:** Archived
+    
+    Arhivirani sastanci se čuvaju
+    trajno za historijske potrebe
+    i pravnu dokumentaciju
+end note
+
+@enduml

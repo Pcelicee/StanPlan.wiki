@@ -1,0 +1,88 @@
+@startuml publish-meeting-activity
+!define RECTANGLE class
+
+title Aktivnosti pri objavi sastanka (UC12 - Objavi sastanak)
+
+|Predstavnik|
+start
+:Predstavnik odabire sastanak\nu statusu "Pending";
+
+:Pregled detalja sastanka\n(naslov, vrijeme, lokacija,\ntočke dnevnog reda);
+
+:Klik na "Objavi sastanak";
+
+|#AntiqueWhite|Backend - Controller|
+:AdminController prima\nPOST zahtjev\n/api/meetings/{id}/publish;
+
+:Provjera autorizacije\n@PreAuthorize("hasRole('PREDSTAVNIK')");
+
+if (Korisnik je predstavnik?) then (Da)
+    |#LightBlue|Backend - Service|
+    :MeetingService.publishMeeting(meetingId);
+    
+    :Dohvati sastanak iz baze\n(MeetingRepository);
+    
+    if (Sastanak postoji?) then (Da)
+        if (Status = Pending?) then (Da)
+            :Ažuriraj status sastanka\nna "Public";
+            
+            :Perzistiraj promjenu\n(save to database);
+            
+            |#LightGreen|Backend - Notification Service|
+            :Dohvati sve suvlasnike\nzgrade (CoOwnerRepository);
+            
+            fork
+                :Pripremi email\nsa detaljima sastanka\n(naslov, vrijeme, lokacija);
+            fork again
+                :Generiraj link za potvrdu\nsudjelovanja (UC21);
+            end fork
+            
+            :Pošalji email notifikacije\nsvim suvlasnicima\n(SMTP Service);
+            
+            note right
+                Email sadrži:
+                - Naslov sastanka
+                - Datum i vrijeme
+                - Lokaciju
+                - Točke dnevnog reda
+                - Link za potvrdu sudjelovanja
+            end note
+            
+            |Backend - Controller|
+            :Vrati ResponseEntity\nHTTP 200 OK\n+ JSON { status: "Public" };
+            
+            |Predstavnik|
+            :Prikaz poruke\n"Sastanak uspješno objavljen";
+            
+            :Refresh liste sastanaka\n(sastanak sada prikazan\nkao "Public");
+            
+            stop
+            
+        else (Ne - status != Pending)
+            |Backend - Controller|
+            :Vrati HTTP 400 Bad Request\n"Sastanak nije u Pending statusu";
+            
+            |Predstavnik|
+            :Prikaz greške\n"Sastanak već objavljen\nili arhiviran";
+            stop
+        endif
+        
+    else (Ne - sastanak ne postoji)
+        |Backend - Controller|
+        :Vrati HTTP 404 Not Found\n"Sastanak ne postoji";
+        
+        |Predstavnik|
+        :Prikaz greške\n"Sastanak nije pronađen";
+        stop
+    endif
+    
+else (Ne - nije predstavnik)
+    |Backend - Controller|
+    :Spring Security blokira zahtjev\nHTTP 403 Forbidden;
+    
+    |Predstavnik|
+    :Prikaz greške\n"Nemate ovlaštenje\nza ovu akciju";
+    stop
+endif
+
+@enduml
