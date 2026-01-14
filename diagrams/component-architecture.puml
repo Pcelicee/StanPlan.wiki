@@ -1,0 +1,139 @@
+@startuml component-architecture
+!define RECTANGLE class
+
+skinparam componentStyle uml2
+skinparam linetype ortho
+
+' Frontend komponente
+package "Frontend Layer" {
+    component "React SPA" as ReactSPA {
+        component [AuthContext] as AuthContext
+        component [Pages\n(Login, Home, Admin)] as Pages
+        component [Services\n(authService, adminService)] as Services
+        component [Config\n(api.js)] as Config
+    }
+    
+    component "Nginx Web Server" as Nginx {
+        portin " :80 HTTP" as NginxPort
+    }
+}
+
+' Backend komponente
+package "Backend Layer" {
+    component "Spring Boot Application" as SpringBoot {
+        portin " :8080 REST API" as SpringBootPort
+        
+        component [Spring Security\n+ OAuth2] as Security
+        
+        package "Controller Layer" {
+            component [AdminController] as AdminCtrl
+            component [CoOwnerController] as CoOwnerCtrl
+            component [UserController] as UserCtrl
+        }
+        
+        package "Service Layer" {
+            component [CoOwnerService] as CoOwnerSvc
+            component [MeetingService\n(planned)] as MeetingSvc
+            component [NotificationService\n(planned)] as NotificationSvc
+            component [StanBlogService\n(planned)] as StanBlogSvc
+        }
+        
+        package "Repository Layer" {
+            component [CoOwnerRepository] as CoOwnerRepo
+            component [MeetingRepository\n(planned)] as MeetingRepo
+            component [ItemRepository\n(planned)] as ItemRepo
+            component [BuildingRepository\n(planned)] as BuildingRepo
+        }
+        
+        package "Entity Layer" {
+            component [JPA Entities\nCoOwner, Building,\nMeeting, Item, City] as Entities
+            component [Enums\nMeetingStatus,\nItemStatus, RoleType] as Enums
+        }
+    }
+}
+
+' Baza podataka
+package "Data Layer" {
+    database "H2 Database\n(Development)" as H2DB {
+        component [CO_OWNER] as CoOwnerTable
+        component [BUILDING] as BuildingTable
+        component [MEETING] as MeetingTable
+        component [ITEM] as ItemTable
+        component [CITY] as CityTable
+        component [PARTICIPATION] as ParticipationTable
+    }
+    
+    database "PostgreSQL\n(Production)" as PostgreSQL {
+        note right: Planned for production\nPort 5432
+    }
+}
+
+' Vanjske komponente
+cloud "External Services" {
+    component "Google OAuth2" as GoogleOAuth
+    component "GitHub OAuth2" as GitHubOAuth
+    component "SMTP Email Service\n(planned)" as EmailService
+    component "StanBlog API\n(planned)" as StanBlogAPI
+}
+
+' Komunikacija Frontend - Backend
+ReactSPA --> SpringBootPort : HTTP/HTTPS\nREST API\nJSON
+Services ..> Config : uses
+Pages ..> AuthContext : uses
+Pages ..> Services : uses
+Nginx --> ReactSPA : serves static files
+
+' Komunikacija unutar Backenda
+Security --> AdminCtrl
+Security --> CoOwnerCtrl
+Security --> UserCtrl
+
+AdminCtrl --> CoOwnerSvc
+CoOwnerCtrl --> CoOwnerSvc
+CoOwnerCtrl --> MeetingSvc
+UserCtrl --> CoOwnerSvc
+
+CoOwnerSvc --> CoOwnerRepo
+MeetingSvc --> MeetingRepo
+MeetingSvc --> ItemRepo
+MeetingSvc --> BuildingRepo
+
+CoOwnerRepo --> Entities
+MeetingRepo --> Entities
+ItemRepo --> Entities
+BuildingRepo --> Entities
+
+Entities ..> Enums : uses
+
+' Komunikacija Backend - Database
+CoOwnerRepo --> H2DB : JDBC\nSpring Data JPA
+MeetingRepo --> H2DB
+ItemRepo --> H2DB
+BuildingRepo --> H2DB
+
+' Komunikacija Backend - External
+Security --> GoogleOAuth : OAuth 2.0\nHTTPS
+Security --> GitHubOAuth : OAuth 2.0\nHTTPS
+NotificationSvc --> EmailService : SMTP\nPort 587/465
+StanBlogSvc --> StanBlogAPI : REST API\nHTTPS
+
+note right of ReactSPA
+  React 18 + Vite
+  JavaScript/JSX
+  Role-based UI
+end note
+
+note right of SpringBoot
+  Java 21
+  Spring Boot 3.5.7
+  Spring Security
+  Spring Data JPA
+end note
+
+note right of H2DB
+  In-memory database
+  schema.sql initialization
+  6 tables with relationships
+end note
+
+@enduml

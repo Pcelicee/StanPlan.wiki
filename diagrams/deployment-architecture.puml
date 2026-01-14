@@ -1,0 +1,156 @@
+@startuml deployment-architecture
+!define RECTANGLE class
+
+skinparam linetype ortho
+
+' Client devices
+node "Client Device" as Client {
+    artifact "Web Browser\n(Chrome, Firefox, Safari)" as Browser
+}
+
+' Production Environment
+cloud "Production Environment\n(Cloud Platform)" as ProdCloud {
+    
+    node "Load Balancer" as LB {
+        artifact "HTTPS :443" as HTTPS
+    }
+    
+    node "Frontend Container\n<<Docker>>" as FrontendContainer {
+        artifact "nginx:stable-alpine" as NginxImage
+        component "React Build\n(Static Files)" as ReactBuild
+        artifact "Port :80" as FrontendPort
+        note right
+          Serves optimized
+          JS/CSS bundles
+          SPA routing fallback
+        end note
+    }
+    
+    node "Backend Container\n<<Docker>>" as BackendContainer {
+        artifact "eclipse-temurin:21-jdk-jammy" as JavaImage
+        component "Spring Boot\napp.jar" as SpringBootJar
+        artifact "Port :8080" as BackendPort
+        note right
+          REST API
+          JWT authentication
+          Business logic
+        end note
+    }
+    
+    node "PostgreSQL Database\n<<Managed Service>>" as PostgreSQLNode {
+        database "PostgreSQL 15+" as PostgreSQL
+        artifact "Port :5432" as DBPort
+        note right
+          Production database
+          AWS RDS / Azure Database
+          Automatic backups
+          Read replicas
+        end note
+    }
+}
+
+' Development Environment
+cloud "Development Environment\n(Local Machine)" as DevCloud {
+    
+    node "Docker Desktop" as DockerDesktop {
+        
+        node "Frontend Dev Container\n<<Docker>>" as DevFrontendContainer {
+            artifact "node:18" as NodeImage
+            component "Vite Dev Server" as ViteServer
+            artifact "Port :5173" as DevFrontendPort
+            note right
+              Hot reload enabled
+              Development build
+            end note
+        }
+        
+        node "Backend Dev Container\n<<Docker>>" as DevBackendContainer {
+            artifact "maven:3.9.6-eclipse-temurin-21" as MavenImage
+            component "Spring Boot\n(H2 embedded)" as SpringBootDev
+            artifact "Port :8080" as DevBackendPort
+        }
+    }
+}
+
+' External Services
+cloud "External Services" as ExternalCloud {
+    node "Google" {
+        component "OAuth2 Provider" as GoogleOAuth
+    }
+    
+    node "GitHub" {
+        component "OAuth2 Provider" as GitHubOAuth
+    }
+    
+    node "Email Service Provider\n(SendGrid/AWS SES)" {
+        component "SMTP Server\n:587/:465" as SMTPServer
+        note bottom: Planned for UC12, UC13, UC15
+    }
+    
+    node "StanBlog Server" {
+        component "StanBlog API\n(REST)" as StanBlogAPI
+        note bottom: Planned for UC22, UC23, UC24
+    }
+}
+
+' Production Communication
+Client --> LB : HTTPS :443
+LB --> FrontendContainer : HTTP :80
+FrontendContainer --> BackendContainer : HTTP :8080\nREST API
+BackendContainer --> PostgreSQLNode : JDBC :5432
+BackendContainer --> GoogleOAuth : OAuth 2.0\nHTTPS
+BackendContainer --> GitHubOAuth : OAuth 2.0\nHTTPS
+BackendContainer ..> SMTPServer : SMTP\n(planned)
+BackendContainer ..> StanBlogAPI : HTTPS\n(planned)
+
+' Development Communication
+Client --> DevFrontendContainer : HTTP :5173
+DevFrontendContainer --> DevBackendContainer : HTTP :8080\nREST API
+DevBackendContainer --> GoogleOAuth : OAuth 2.0\nHTTPS
+DevBackendContainer --> GitHubOAuth : OAuth 2.0\nHTTPS
+
+' Notes
+note right of FrontendContainer
+  **Multi-stage Docker Build:**
+  1. Build: node:18 + npm build
+  2. Runtime: nginx:stable-alpine
+  
+  **nginx.conf:**
+  try_files $uri /index.html
+end note
+
+note right of BackendContainer
+  **Multi-stage Docker Build:**
+  1. Build: maven:3.9.6 + mvn package
+  2. Runtime: eclipse-temurin:21-jdk
+  
+  **Environment Variables:**
+  - DATABASE_URL
+  - OAUTH2 credentials
+  - SMTP settings (planned)
+  - STANBLOG_API_URL (planned)
+end note
+
+note bottom of PostgreSQLNode
+  **Schema:**
+  - CO_OWNER (users)
+  - BUILDING (properties)
+  - CITY (locations)
+  - MEETING (assemblies)
+  - ITEM (agenda items)
+  - PARTICIPATION (many-to-many)
+  
+  **Constraints:**
+  - Unique: time_space, building_time,
+    item_title, city_address
+  - 4 performance indexes
+end note
+
+note right of DevBackendContainer
+  **H2 In-Memory Database**
+  - schema.sql initialization
+  - Same schema as production
+  - No persistence (dev only)
+end note
+
+@enduml
