@@ -108,9 +108,10 @@ classDiagram
 
     class ItemStatus {
         <<enumeration>>
-        PREDLOŽENA
-        ODOBRENA
-        ODBIJENA
+        PLANIRAN
+        IZGLASAN
+        ODBIJEN
+        NERIJEŠEN
     }
     
     AdminController ..> CoOwnerRepository : "koristi"

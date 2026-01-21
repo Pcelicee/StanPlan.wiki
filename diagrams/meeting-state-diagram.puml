@@ -1,60 +1,65 @@
 @startuml meeting-state-diagram
 
 skinparam state {
-    BackgroundColor<<Pending>> LightYellow
-    BackgroundColor<<Public>> LightGreen
-    BackgroundColor<<Adjourned>> LightBlue
-    BackgroundColor<<Archived>> LightGray
+    BackgroundColor<<Planiran>> LightYellow
+    BackgroundColor<<Objavljen>> LightGreen
+    BackgroundColor<<Obavljen>> LightBlue
+    BackgroundColor<<Arhiviran>> LightGray
 }
 
-[*] --> Pending : Predstavnik kreira sastanak\n(UC10, UC11)
+[*] --> Planiran : Predstavnik kreira sastanak\n(UC10, UC11)
 
-state "Pending\n(Planiran)" as Pending <<Pending>> {
-    Pending : Sastanak je kreiran ali nije
-    Pending : javno objavljen. Samo predstavnik
-    Pending : može vidjeti i uređivati sastanak.
+state "Planiran" as Planiran <<Planiran>> {
+    Planiran : Sastanak je kreiran ali nije
+    Planiran : javno objavljen. Samo predstavnik
+    Planiran : može vidjeti i uređivati sastanak.
+}
+state "Planiran" as Planiran <<Planiran>> {
+    Planiran : Sastanak je kreiran ali nije
+    Planiran : javno objavljen. Samo predstavnik
+    Planiran : može vidjeti i uređivati sastanak.
 }
 
-Pending --> Public : Predstavnik objavljuje sastanak\n(UC12 - Objavi sastanak)
-Pending --> [*] : Predstavnik briše sastanak\n(UC18 - Briši sastanak)
+Planiran --> Objavljen : Predstavnik objavljuje sastanak\n(UC12 - Objavi sastanak)
+Planiran --> [*] : Predstavnik briše sastanak\n(UC18 - Briši sastanak)
 
-state "Public\n(Objavljen)" as Public <<Public>> {
-    Public : Sastanak je javno objavljen.
-    Public : Suvlasnici mogu vidjeti detalje,
-    Public : potvrditi sudjelovanje (UC21) i
-    Public : vidjeti diskusije (UC23).
+state "Objavljen" as Objavljen <<Objavljen>> {
+    Objavljen : Sastanak je javno objavljen.
+    Objavljen : Suvlasnici mogu vidjeti detalje,
+    Objavljen : potvrditi sudjelovanje (UC21) i
+    Objavljen : vidjeti diskusije (UC23).
 }
 
-Public --> Adjourned : Vrijeme sastanka je prošlo\n(automatski ili ručno)
+Objavljen --> Obavljen : Vrijeme sastanka je prošlo\n(automatski ili ručno)
 
-state "Adjourned\n(Odgođen/Održan)" as Adjourned <<Adjourned>> {
-    Adjourned : Sastanak je održan. Predstavnik
-    Adjourned : unosi zaključke po točkama,
-    Adjourned : finalne statuse (Approved/Denied/
-    Adjourned : Unresolved) i sažetak sastanka.
+state "Obavljen" as Obavljen <<Obavljen>> {
+    Obavljen : Sastanak je održan. Predstavnik
+    Obavljen : unosi zaključke po točkama,
+    Obavljen : finalne statuse (Izglasan/Odbijen/Neriješen)
+    Obavljen : i sažetak sastanka.
 }
 
-Adjourned --> Archived : Predstavnik arhivira sastanak\n(UC15 - Arhiviraj sastanak)
+Obavljen --> Arhiviran : Predstavnik arhivira sastanak\n(UC15 - Arhiviraj sastanak)
 
-state "Archived\n(Arhiviran)" as Archived <<Archived>> {
-    Archived : Sastanak je finaliziran i arhiviran.
-    Archived : Podaci su trajno pohranjeni.
-    Archived : Samo čitanje - nema izmjena.
-    Archived : Vidljivo svim suvlasnicima.
+state "Arhiviran" as Arhiviran <<Arhiviran>> {
+    Arhiviran : Sastanak je finaliziran i arhiviran.
+    Arhiviran : Podaci su trajno pohranjeni.
+    Arhiviran : Samo čitanje - nema izmjena.
+    Arhiviran : Vidljivo svim suvlasnicima.
 }
 
-Archived --> [*]
+Arhiviran --> [*]
 
-note top of Pending
-    **Početno stanje:** Pending
+note top of Planiran
+    **Početno stanje:** Planiran
     
     Prijelazi definirani na temelju
     akcija korisnika (UC10-UC21) i
     poslovnih pravila (MeetingStatus enum)
 end note
 
-note bottom of Archived
-    **Završno stanje:** Archived
+note bottom of Arhiviran
+    **Završno stanje:** Arhiviran
     
     Arhivirani sastanci se čuvaju
     trajno za historijske potrebe
