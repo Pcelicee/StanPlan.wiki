@@ -15,7 +15,15 @@
 | 2.2  | Daljnja nadopuna i ispravci u sekcijama arhitekture i dizajna: proširenje opisa dijagrama, ažurirani sekvencijski dijagrami u “Specifikacija zahtjeva sustava”. | Diana Agejev                  | 12.11.2025 |
 | 2.3  | Dodani članovi tima na Home stranicu wiki dokumentacije.                                                                                             | Dora Vukelić                  | 12.11.2025 |
 | 2.4  | Dodan i opisan ER dijagram baze podataka (veze korisnika, zgrade, grada, ključevi, atributi).                                                        | Dominik Topić                 | 12.11.2025 |
-| 2.5  | Dodani nedostajući opisi svih dijagrama (dijagrami obrazaca uporabe, dijagrami razreda, baze podataka, visoke razine) te napisan, konsolidiran dnevnik promjena dokumentacije na temelju povijesti uređivanja i dogovora s kolegama. | Diana Agejev                  | 13.11.2025 |
+| 2.5  | Dodani nedostajući opisi svih dijagrama (dijagrami obrazaca uporabe, dijagrami razreda, baze podataka, visoke razine) te napisan, konsolidiran dnevnik promjena dokumentacije na temelju povijesti uređivanja i dogovora s kolegama. | Diana Agejev                  | 13.12.2025 |
+| 2.6  | Proširena i detaljnije opisana sekcija "Arhitektura i dizajn sustava" s novim dijagramima i opisima slojeva. | Diana Agejev | 04.01.2026 |
+| 2.7  | Dodana nova verzija ER dijagrama baze podataka i ažurirani opisi veza među entitetima. | Dominik Topić | 18.01.2026 |
+| 2.8  | Dopunjena sekcija "Upute za puštanje u pogon" s detaljnim koracima za dockerizaciju i deployment. | Dominik Topić | 22.01.2026 |
+| 2.9  | Ažurirani i prošireni opisi obrazaca uporabe te dodani novi sekvencijski dijagrami (UC1, UC2, UC12). | Dora Vukelić | 19.01.2026 |
+| 3.0  | Dodana tablica usporedbe implementiranih i neimplementiranih funkcionalnosti u "Specifikacija zahtjeva sustava". | Diana Agejev | 19.01.2026 |
+| 3.1  | Proširena sekcija "Ispitivanje programskog rješenja" s opisom testiranja i prijedlozima za buduće testove. | Luka Sever | 22.01.2026 |
+| 3.2  | Ažuriran popis literature i referenci korištenih tijekom izrade projekta. | Diana Agejev | 22.01.2026 |
+| 3.3  | Dodana i proširena sekcija "Zaključak i budući rad" s detaljnom analizom izazova, stečenih znanja i neimplementiranih funkcionalnosti. | Diana Agejev | 22.01.2025 |
 
 
 * sve promjene su vidljive u povijesti promjena Wiki stranice
