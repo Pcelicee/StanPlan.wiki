@@ -69,26 +69,26 @@ aktivnosti. Potrebno je navesti koliko je sati koja osoba uložila u pojedinu ko
 | Dijagram obrazaca                    |     |      |      |    2  |       |       |   3      |
 | Sekvencijski dijagrami               |     |      |      |   4   |       |       |   4      |
 | Opis ostalih zahtjeva                |     |      |      |   1   |       |       |   2      |
-| Arhitektura i dizajn sustava         |   4  |   2   |      |   6   |       |       |          |
-| Baza podataka                        |     |   6   |      |       |       |       |          |
+| Arhitektura i dizajn sustava         |   4  |   10   |      |   6   |       |       |          |
+| Baza podataka                        |     |   12   |      |       |       |       |          |
 | Dijagram razreda                     |     |      |      |    1   |       |       |          |
 | Dijagram stanja                      |     |      |      |   2   |       |       |          |
 | Dijagram aktivnosti                  |     |      |      |   2   |       |       |          |
 | Dijagram komponenti                  |     |      |      |   2   |       |       |          |
 | Korištene tehnologije i alati        |     |      |      |   2   |       |       |          |
-| Ispitivanje programskog rješenja     |   1  |      |      |       |       |       |    3     |
+| Ispitivanje programskog rješenja     |   1  |   4   |      |       |       |       |    3     |
 | Dijagram razmještaja                 |     |      |      |       |       |       |          |
 | Upute za puštanje u pogon            |     |   10   |      |       |       |       |          |
 | Sastanci                             |  3  |   3  |   3  |    3  |   3   |  3    |     3     |
 | Zaključak i budući rad               |     |      |      |    1  |       |       |          |
 | Popis literature                     |     |      |      |   1   |       |       |          |
 | Izrada početne stranice              |  2   |      |      |       |       |   3   |          |
-| Izrada baze podataka                 |     |   3   |      |       |       |       |          |
-| Spajanje s bazom podataka            |     |      |      |       |       |       |          |
+| Izrada baze podataka                 |     |   6   |      |       |       |       |          |
+| Spajanje s bazom podataka            |     |   2   |      |       |       |       |          |
 | Izrada prezentacije                  |     |      |      |       |       |       |          |
 | Dizaj korisničkog sučelja            |     |      |      |       |       |       |   9      |
 | Izrada korisničkog sučelja           |     |      |      |   2   |       |   15   |   7      |
-| Izrada programske potpore            |     |      |   19   |   1   |   16    |  10   |    8     |
+| Izrada programske potpore            |     |   2   |   19   |   1   |   16    |  10   |    8     |
 
 
 
