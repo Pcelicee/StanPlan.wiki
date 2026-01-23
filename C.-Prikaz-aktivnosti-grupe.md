@@ -76,7 +76,7 @@ aktivnosti. Potrebno je navesti koliko je sati koja osoba uložila u pojedinu ko
 | Dijagram aktivnosti                  |     |      |      |   2   |       |       |          |
 | Dijagram komponenti                  |     |      |      |   2   |       |       |          |
 | Korištene tehnologije i alati        |   5  |      |      |   2   |       |       |          |
-| Ispitivanje programskog rješenja     |   1  |   4   |      |       |       |       |    3     |
+| Ispitivanje programskog rješenja     |   1  |   4   |      |       |   3    |       |    3     |
 | Dijagram razmještaja                 |     |      |      |       |       |       |          |
 | Upute za puštanje u pogon            |   2  |   10   |      |       |       |       |          |
 | Sastanci                             |  3  |   3  |   3  |    3  |   3   |  3    |     3     |
@@ -88,7 +88,7 @@ aktivnosti. Potrebno je navesti koliko je sati koja osoba uložila u pojedinu ko
 | Izrada prezentacije                  |     |      |      |       |       |       |          |
 | Dizaj korisničkog sučelja            |     |      |      |       |       |       |   9      |
 | Izrada korisničkog sučelja           |  1   |      |   5   |   2   |       |   15   |   7      |
-| Izrada programske potpore            |  4   |   8   |   45   |   1   |   16    |  10   |    8     |
+| Izrada programske potpore            |  4   |   8   |   45   |   1   |   40    |  10   |    8     |
 
 
 
