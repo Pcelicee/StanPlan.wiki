@@ -46,10 +46,10 @@ _**Kontinuirano osvježavanje**_
 | 6.     | Spajanje backend i baze          | BP, VG, DT           |
 | 7.     | Razvoj korisničkog sučelja       | LS, AN, DV           |
 | 8.     | Implementacija autentikacije     | BP, VG, LS           |
-| 9.     | Integracija s vanjskim servisima | BP, VG, DT, DV       |
-| 10.    | Testiranje i QA                  | DA, DV, LS           |
+| 9.     | Integracija s vanjskim servisima | BP, VG, DT       |
+| 10.    | Testiranje i QA                  | DA, LS           |
 | 11.    | Priprema dokumentacije           | DA, DV               |
-| 12.    | Deploy i završna provjera        | DT, DV, DA           |
+| 12.    | Deploy i završna provjera        | DT, DA           |
 
 Legenda akronima: DT - Dominik Topić, BP - Bruno Pleše, LS - Luka Sever, DA - Diana Agejev, VG - Vito Gašparac, AN - Amalija Novalić, DV - Dora Vukelić
 
@@ -64,10 +64,10 @@ aktivnosti. Potrebno je navesti koliko je sati koja osoba uložila u pojedinu ko
 |------------------------------------  |:---:|:----:|:----:|:-----:|:-----:|:-----:|:--------:|
 | Upravljanje projektom                |  20   |      |      |    8   |       |       |          |
 | Opis projektnog zadatka              |     |      |   2   |    1   |       |       |          |
-| Funkcionalni zahtjevi                |   4  |      |      |   3  |       |       |          |
+| Funkcionalni zahtjevi                |   4  |      |      |   3  |       |       |   1      |
 | Opis pojedinih obrazaca              |     |      |      |    4  |       |       |   4      |
-| Dijagram obrazaca                    |     |      |      |    2  |       |       |   2      |
-| Sekvencijski dijagrami               |     |      |      |   4   |       |       |   3      |
+| Dijagram obrazaca                    |     |      |      |    2  |       |       |   3      |
+| Sekvencijski dijagrami               |     |      |      |   4   |       |       |   4      |
 | Opis ostalih zahtjeva                |     |      |      |   1   |       |       |   2      |
 | Arhitektura i dizajn sustava         |   4  |   2   |      |   6   |       |       |          |
 | Baza podataka                        |     |   6   |      |       |       |       |          |
@@ -76,19 +76,19 @@ aktivnosti. Potrebno je navesti koliko je sati koja osoba uložila u pojedinu ko
 | Dijagram aktivnosti                  |     |      |      |   2   |       |       |          |
 | Dijagram komponenti                  |     |      |      |   2   |       |       |          |
 | Korištene tehnologije i alati        |     |      |      |   2   |       |       |          |
-| Ispitivanje programskog rješenja     |   1  |      |      |       |       |       |          |
+| Ispitivanje programskog rješenja     |   1  |      |      |       |       |       |    3     |
 | Dijagram razmještaja                 |     |      |      |       |       |       |          |
 | Upute za puštanje u pogon            |     |   10   |      |       |       |       |          |
-| Sastanci                             |  2  |   2  |   2  |    2  |   2   |  2    |    2     |
+| Sastanci                             |  3  |   3  |   3  |    3  |   3   |  3    |     3     |
 | Zaključak i budući rad               |     |      |      |    1  |       |       |          |
 | Popis literature                     |     |      |      |   1   |       |       |          |
 | Izrada početne stranice              |  2   |      |      |       |       |   3   |          |
 | Izrada baze podataka                 |     |   3   |      |       |       |       |          |
 | Spajanje s bazom podataka            |     |      |      |       |       |       |          |
 | Izrada prezentacije                  |     |      |      |       |       |       |          |
-| Dizaj korisničkog sučelja            |     |      |      |       |       |       |   7      |
-| Izrada korisničkog sučelja           |     |      |      |   2   |       |   5   |          |
-| Izrada programske potpore            |     |      |   19   |   1   |   16    |  10   |          |
+| Dizaj korisničkog sučelja            |     |      |      |       |       |       |   9      |
+| Izrada korisničkog sučelja           |     |      |      |   2   |       |   5   |   7      |
+| Izrada programske potpore            |     |      |   19   |   1   |   16    |  10   |    8     |
 
 
 
