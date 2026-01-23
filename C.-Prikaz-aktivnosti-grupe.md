@@ -101,8 +101,29 @@ na stavku Contributors.
 
 # Kjučni izazovi i rješenja
 
-* Zaključno
-* Opis izazova: Glavni izazovi tijekom projekta (npr. kašnjenje u razvoju, tehnički problemi).
-* Rješenja: Način na koji su izazovi riješeni, kao i naučene lekcije koje su doprinijele napretku tima.
+
+Tijekom razvoja projekta StanPlan suočili smo se s nekoliko ključnih izazova:
+
+**1. Kašnjenje u razvoju i raspodjela zadataka**
+	- Zbog opsežnosti zadatka i paralelnog rada na backendu i frontendu, došlo je do kašnjenja u implementaciji nekih funkcionalnosti (npr. kreiranje sastanaka i zgrade). Raspodjela posla je povremeno bila neujednačena, što je utjecalo na dinamiku tima.
+    - Nismo ostavili dovoljno vremena za deploy prije prve predaje jer nismo znali opseg posla.
+	- *Rješenje:* Bolje smo raspodjelili poslove i pojačali komunikaciju u grupi. Zapamtili smo da treba na vrijeme istražiti koliko vremena je potrebno za odredenu aktivnost.
+
+**2. Tehnički izazovi u integraciji i implementaciji**
+	- Integracija s vanjskim servisima (StanBlog) i implementacija e-mail notifikacija pokazali su se zahtjevnima zbog ograničenih resursa i vremena. Dio funkcionalnosti je ostao djelomično implementiran (npr. povezivanje točaka s diskusijama, potpuna automatizacija notifikacija).
+	- *Rješenje:* Fokusirali smo se na stabilnu osnovnu funkcionalnost i ostavili napredne mogućnosti za budući rad. Dokumentirali smo ograničenja i planove za proširenje.
+
+**3. Upravljanje bazom podataka i migracijama**
+	- Prilagodba aplikacije za rad s H2 i PostgreSQL bazom zahtijevala je dodatno testiranje i prilagodbu SQL shema. Dio migracija je pisan ručno, što je povećalo mogućnost grešaka.
+	- *Rješenje:* Uveli smo jasne procedure za testiranje migracija i redovito provjeravali konzistentnost između entiteta i baze.
+
+**4. Testiranje i pokrivenost rubnih slučajeva**
+	- Nisu svi rubni slučajevi i neimplementirane funkcionalnosti pokriveni testovima.
+	- *Rješenje:* Testirali smo osnovne funkcionalnosti, a za napredne mogućnosti ostavili prijedloge za buduće testove.
+
+**Naučene lekcije:**
+- Važnost rane i jasne podjele zadataka te kontinuirane komunikacije u timu.
+- Potreba za realnim planiranjem opsega posla i pravovremenim prepoznavanjem ograničenja.
+- Dokumentiranje djelomično implementiranih i neimplementiranih funkcionalnosti olakšava budući razvoj i održavanje.
 
 
