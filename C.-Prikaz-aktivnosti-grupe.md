@@ -31,7 +31,7 @@ _**Kontinuirano osvježavanje**_
 >> * poboljšanje raspodjele posla
 > * opis druge teme
 >> * dogovor oko konkretne implementacije 
-* opis treće teme
+> * opis treće teme
 >> * plan pisanja dokumentacije 
 
 # Plan rada
