@@ -62,7 +62,7 @@ aktivnosti. Potrebno je navesti koliko je sati koja osoba uložila u pojedinu ko
 
 | Zadaci                               |Luka Sever |Dominik Topić | Bruno Pleše | Diana Agejev |Vito Gašparac | Amalija Novalić | Dora Vukelić |
 |------------------------------------  |:---:|:----:|:----:|:-----:|:-----:|:-----:|:--------:|
-| Upravljanje projektom                |  20   |      |      |    8   |       |       |          |
+| Upravljanje projektom                |  12   |      |      |    8   |       |       |          |
 | Opis projektnog zadatka              |     |      |   2   |    1   |       |       |          |
 | Funkcionalni zahtjevi                |   4  |      |      |   3  |       |       |   1      |
 | Opis pojedinih obrazaca              |     |      |      |    4  |       |       |   4      |
@@ -75,10 +75,10 @@ aktivnosti. Potrebno je navesti koliko je sati koja osoba uložila u pojedinu ko
 | Dijagram stanja                      |     |      |      |   2   |       |       |          |
 | Dijagram aktivnosti                  |     |      |      |   2   |       |       |          |
 | Dijagram komponenti                  |     |      |      |   2   |       |       |          |
-| Korištene tehnologije i alati        |     |      |      |   2   |       |       |          |
+| Korištene tehnologije i alati        |   5  |      |      |   2   |       |       |          |
 | Ispitivanje programskog rješenja     |   1  |   4   |      |       |       |       |    3     |
 | Dijagram razmještaja                 |     |      |      |       |       |       |          |
-| Upute za puštanje u pogon            |     |   10   |      |       |       |       |          |
+| Upute za puštanje u pogon            |   2  |   10   |      |       |       |       |          |
 | Sastanci                             |  3  |   3  |   3  |    3  |   3   |  3    |     3     |
 | Zaključak i budući rad               |     |      |      |    1  |       |       |          |
 | Popis literature                     |     |      |      |   1   |       |       |          |
@@ -87,8 +87,8 @@ aktivnosti. Potrebno je navesti koliko je sati koja osoba uložila u pojedinu ko
 | Spajanje s bazom podataka            |     |   4   |      |       |       |       |          |
 | Izrada prezentacije                  |     |      |      |       |       |       |          |
 | Dizaj korisničkog sučelja            |     |      |      |       |       |       |   9      |
-| Izrada korisničkog sučelja           |     |      |      |   2   |       |   15   |   7      |
-| Izrada programske potpore            |     |   8   |   19   |   1   |   16    |  10   |    8     |
+| Izrada korisničkog sučelja           |  1   |      |      |   2   |       |   15   |   7      |
+| Izrada programske potpore            |  4   |   8   |   19   |   1   |   16    |  10   |    8     |
 
 
 
