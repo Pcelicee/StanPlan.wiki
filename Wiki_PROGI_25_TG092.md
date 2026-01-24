@@ -1990,10 +1990,13 @@ aktivnosti. Potrebno je navesti koliko je sati koja osoba uložila u pojedinu ko
 
 # Dijagram pregleda promjena 
 
-Prenijeti dijagram pregleda promjena nad datotekama projekta. Potrebno je na kraju
-projekta generirane grafove s githuba prenijeti u ovo poglavlje dokumentacije. Dijagrami
-za vlastiti projekt se mogu preuzeti s github.com stranice, u izborniku Repository, pritiskom
-na stavku Contributors.
+![commit1](diagrams/commitsA.png)
+![commit2](diagrams/commitsDi.png)
+![commit3](diagrams/commitsDo.png)
+![commit4](diagrams/commitsDor.png)
+![commit5](diagrams/commitsL.png)
+![commit6](diagrams/commitsV.png)
+
 
 # Kjučni izazovi i rješenja
 
